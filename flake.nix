@@ -45,7 +45,7 @@
       # Build the neovide GUI wrapper for a given pkgs + already-built nvim
       # derivation. Used both by `packages.${system}.neovide` (for direct
       # `nix run`/`nix profile install`) and by the home-manager module
-      # (where `nvimPkg` is `config.programs.nixvim.finalPackage`, so the
+      # (where `nvimPkg` is `config.programs.nixvim.build.package`, so the
       # GUI and the CLI share the same nvim build).
       mkNeovide =
         pkgs: nvimPkg:
@@ -163,14 +163,14 @@
       homeManagerModules.default =
         { config, pkgs, ... }:
         {
-          imports = [ nixvim.homeManagerModules.nixvim ];
+          imports = [ nixvim.homeModules.nixvim ];
           programs.nixvim = {
             enable = true;
             imports = [ ./config ];
           };
           # Ships the neovide wrapper + .desktop entry into home-manager's
           # XDG paths so rofi/fuzzel/wofi pick it up automatically.
-          home.packages = [ (mkNeovide pkgs config.programs.nixvim.finalPackage) ];
+          home.packages = [ (mkNeovide pkgs config.programs.nixvim.build.package) ];
         };
     };
 }
